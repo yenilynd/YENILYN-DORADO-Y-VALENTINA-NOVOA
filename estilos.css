@@ -1,0 +1,554 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@500;600;700&display=swap');
+
+/* Variables de colores y fuentes */
+:root{
+    --blanco:        #ffffff;
+    --fondo:         #fffafb;   /* Fondo general de la página */
+    --rosa-fuerte:   #d6336c;   /* Color principal (botones, títulos importantes) */
+    --rosa-oscuro:   #b82357;   /* Hover de botones */
+    --rosa-claro:    #fbe9eb;   /* Fondos suaves */
+    --rosa-medio:    #fed0cc;   /* Fondos de secciones / detalles */
+    --texto-oscuro:  #3a2b2e;   /* Color de texto general */
+    --gris-suave:    #8a7d80;   /* Texto secundario */
+
+    --fuente-texto:   'Poppins', sans-serif;
+    --fuente-titulo:  'DM Serif Display', serif;
+    --fuente-script:  'Dancing Script', cursive;
+
+    --radio-borde: 16px;
+    --sombra: 0 8px 24px rgba(214, 51, 108, 0.12);
+}
+
+*{
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Al dar clic en "Contacto" baja suavemente al pie de página */
+html{
+    scroll-behavior: smooth;
+}
+
+/* Tipografía para toda la página, eliminar el margen predeterminado del bodyy color de fondo general */
+body{
+    margin: 0;
+    font-family: var(--fuente-texto);
+    color: var(--texto-oscuro);
+    background-color: var(--fondo);
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, p{
+    margin: 0;
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+button{
+    cursor: pointer;
+    border: none;
+    font-family: var(--fuente-texto);
+}
+
+/*  títulos con fuente de título */
+h1, h2, h3{
+    font-family: var(--fuente-titulo);
+}
+
+/* Centrar el contenido principal y limitar su ancho */
+.contenedor{
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ENCABEZADO*/
+
+/* Color diferente al del fondo general en el encabezado */
+.Barra-navegacion{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background-color: var(--blanco);
+    box-shadow: 0 2px 12px rgba(214, 51, 108, 0.08);
+}
+
+.Barra-navegacion img.logo{
+    height: 120px;
+}
+
+/* Menú organizado con display: flex y enlaces separados */
+.enlaces{
+    display: flex;
+    gap: 36px;
+}
+
+.enlaces a{
+    font-weight: 500;
+    color: var(--texto-oscuro);
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+/* Efecto hover en los enlaces */
+.enlaces a:hover{
+    color: var(--rosa-fuerte);
+}
+
+/* Enlace de la página actual */
+.enlaces a.activo{
+    color: var(--rosa-fuerte);
+}
+
+.enlaces a.activo::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--rosa-fuerte);
+}
+
+/* Iconos decorativos */
+.iconos{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.iconos .icono{
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.iconos svg{
+    width: 22px;
+    height: 22px;
+    stroke: var(--texto-oscuro);
+}
+
+.cart-contador{
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    font-size: 11px;
+    font-weight: 600;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* inicio */
+.banner{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background-color: var(--rosa-claro);
+}
+
+.B-imagen{
+    flex: 1 1 420px;
+}
+
+.B-imagen img{
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.B-text{
+    flex: 1 1 420px;
+    padding: 40px 60px;
+}
+
+.B-text > p:first-child{
+    color: var(--rosa-fuerte);
+    font-style: italic;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.B-text h1{
+    font-size: 2.6rem;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.B-text h1 span{
+    font-family: var(--fuente-script);
+    color: var(--rosa-fuerte);
+    font-size: 1.05em;
+    font-weight: 600;
+}
+
+.B-text p{
+    color: var(--gris-suave);
+    margin-bottom: 24px;
+    max-width: 480px;
+}
+
+.Boton, .boton{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    padding: 14px 26px;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Boton:hover, .boton:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+
+/*PRODUCTOS*/
+
+/* Productos destacados (inicio) */
+.Muestra{
+    text-align: center;
+    padding: 70px 24px;
+}
+
+.Subtitulo{
+    font-family: var(--fuente-script);
+    font-size: 1.6rem;
+    color: var(--rosa-fuerte);
+    margin-bottom: -6px;
+}
+
+/* títulos de sección */
+.Muestra h2,
+.menu-completo h2{
+    font-size: 2.1rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Sección de productos con padding, borde y sombra */
+.menu-completo{
+    margin: 50px auto 80px;
+    padding: 40px 30px;
+    background-color: var(--blanco);
+    border: 1px solid var(--rosa-claro);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+}
+
+/*  Tarjetas organizadas con Grid */
+.Postres{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 250px));
+    justify-content: center;
+    gap: 28px;
+}
+
+.cucha{
+    background-color: var(--blanco);
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+}
+
+.cucha:hover{
+    transform: translateY(-6px);
+}
+
+.cucha img{
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+/* nombre del producto */
+.cucha h3{
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px 16px 0;
+}
+
+/* precio destacado */
+.cucha .precio{
+    color: var(--rosa-fuerte);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 4px 16px 12px;
+    flex: 1;
+}
+
+.cucha-boton{
+    display: block;
+    text-align: center;
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    padding: 12px 0;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.cucha-boton:hover{
+    background-color: var(--rosa-oscuro);
+}
+
+
+/* PERSONALIZA Y CONFIANZA (inicio) */
+.personalizar{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--rosa-medio);
+    padding: 60px;
+    gap: 30px;
+}
+
+.personalizar .contenido{
+    max-width: 460px;
+}
+
+.personalizar .contenido > p:first-child{
+    font-weight: 500;
+    color: #7a2540;
+    margin-bottom: 6px;
+}
+
+.personalizar h2{
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.personalizar .contenido > p:nth-child(3){
+    color: #7a2540;
+    margin-bottom: 24px;
+}
+
+.Imagen-p{
+    max-width: 170px;
+}
+
+.confianza{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 24px;
+}
+
+.confianza .item{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 260px;
+}
+
+.confianza .item svg{
+    width: 40px;
+    height: 40px;
+    stroke: var(--rosa-fuerte);
+    flex-shrink: 0;
+}
+
+.confianza h4{
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.confianza p{
+    font-size: 0.85rem;
+    color: var(--gris-suave);
+}
+
+.confianza .separador{
+    width: 1px;
+    height: 40px;
+    background-color: var(--rosa-medio);
+}
+
+
+/*ENCABEZADO DE PÁGINAS INTERNAS */
+.encabezado-pagina{
+    text-align: center;
+    padding: 60px 24px 30px;
+    background-color: var(--rosa-claro);
+}
+
+.encabezado-pagina p{
+    font-family: var(--fuente-script);
+    font-size: 1.6rem;
+    color: var(--rosa-fuerte);
+}
+
+.encabezado-pagina h1{
+    font-size: 2.2rem;
+    margin-top: 4px;
+}
+
+
+/* NOSOTROS */
+.nosotros-contenido{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 70px 24px 90px;
+}
+
+.pregunta-central{
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.pregunta-central h2{
+    font-size: 2rem;
+    color: var(--rosa-fuerte);
+}
+
+.bloque-mision{
+    margin-bottom: 50px;
+}
+
+.bloque-mision h2{
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: var(--rosa-fuerte);
+}
+
+
+/* PIE DE PÁGINA mismos colores y fuentes */
+footer{
+    background-color: var(--rosa-claro);
+    padding: 50px 40px 20px;
+}
+
+.footer-grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+}
+
+.footer-grid h4{
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.footer-contacto p,
+.footer-legal p{
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+}
+
+.footer-social .redes{
+    display: flex;
+    gap: 14px;
+}
+
+.footer-social .redes a{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.footer-social .redes a:hover{
+    background-color: var(--rosa-medio);
+}
+
+.footer-bottom{
+    font-size: 0.85rem;
+    color: var(--gris-suave);
+    padding-top: 16px;
+    border-top: 1px solid var(--rosa-medio);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.footer-bottom img{
+    height: 26px;
+}
+
+.footer-legal-texto{
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--gris-suave);
+    margin-top: 6px;
+}
+
+
+/*  RESPONSIVE*/
+@media (max-width: 860px){
+    .Barra-navegacion{
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 16px 20px;
+    }
+    .enlaces{
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+    .B-text{
+        padding: 30px 24px;
+    }
+    .personalizar{
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-grid{
+        flex-direction: column;
+    }
+}
+
+/* las tarjetas aparecen en una sola columna */
+@media (max-width: 600px){
+    .Postres{
+        grid-template-columns: 1fr;
+    }
+    .menu-completo{
+        width: auto;
+        margin: 30px 16px 60px;
+        padding: 30px 16px;
+    }
+    .Barra-navegacion img.logo{
+        height: 80px;
+    }
+}
